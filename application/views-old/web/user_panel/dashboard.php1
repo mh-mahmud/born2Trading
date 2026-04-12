@@ -1,0 +1,50 @@
+            <div class="row">
+                <div class="col-lg-12">
+                    <h1 class="page-header">Dashboard</h1>
+                </div>
+                <!-- /.col-lg-12 -->
+            </div>
+            <!-- /.row -->
+            <div class="row">
+
+                <?php if($this->session->flashdata('msg')){ ?>
+                            <div class="col-md-12 alert-success" style="padding: 15px;">
+                        <?php echo $this->session->flashdata('msg'); ?>
+                    </div><br />
+                <?php } ?>
+
+                <?php if($this->session->flashdata('error')){ ?>
+                            <div class="col-md-12 alert-warning" style="padding: 15px;">
+                        <?php echo $this->session->flashdata('error'); ?>
+                    </div><br />
+                <?php } ?>
+
+            </div>
+            <!-- /.row -->
+            <div class="row">
+
+                <?php foreach($green_data as $gv) : ?>
+
+                    <div class="col-md-10">
+
+                        <div class="signal" style="border:1px solid green;overflow:hidden;border-radius:5px;color:#fff;background-color:green;margin-bottom:20px">
+
+                            <h3 class="pull-left" style="padding-left:20px"><?php echo $gv->currency_name ?></h3>
+
+                            <h3 class="pull-right" style="padding-right:20px">
+
+                                <a href="<?php echo base_url() ?>uploads/signals/<?php echo $gv->upload_file; ?>" data-lightbox="image-2" style="color:inherit;"><i class="fa fa-line-chart"></i></a>
+
+                            </h3>
+
+                            <h3 class="pull-right" style="padding-right:20px"><span style="font-size:15px;"><?php echo $gv->signal_value ?></span></h3>
+
+                        </div>
+
+
+                    </div>
+
+                <?php endforeach; ?>
+
+            </div>
+            <!-- /.row -->
